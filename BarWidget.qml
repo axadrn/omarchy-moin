@@ -40,15 +40,7 @@ BarWidget {
   readonly property string glyphCloudOff: "󰅤"
   readonly property string glyphAlert: "󰀦"
 
-  readonly property string barLabel: {
-    if (root.alertCount > 0) {
-      return "!" + Commons.I18n.formatNumber(root.alertCount)
-    }
-    if (root.runningCount > 0) {
-      return Commons.I18n.formatNumber(root.runningCount)
-    }
-    return ""
-  }
+  readonly property bool hasCritical: Model.isCritical(root.alertCount, root.errorText)
 
   readonly property string computedTooltip: {
     if (root.loading && !root.hasLoaded) {
@@ -254,8 +246,7 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    labelText: root.barLabel
-    active: root.alertCount > 0
+    active: root.hasCritical
     tooltipText: root.computedTooltip
     iconComponent: Component {
       Item {
@@ -264,7 +255,7 @@ BarWidget {
           iconSize: button.iconSize
           color: button.active ? button.activeColor : button.foreground
           badgeColor: button.activeColor
-          warning: root.alertCount > 0
+          warning: root.hasCritical
         }
       }
     }
@@ -300,9 +291,9 @@ BarWidget {
         MoinIcon {
           Layout.alignment: Qt.AlignVCenter
           iconSize: Style.font.subtitle
-          color: root.alertCount > 0 ? Commons.Color.urgent : Commons.Color.popups.text
+          color: root.hasCritical ? Commons.Color.urgent : Commons.Color.popups.text
           badgeColor: Commons.Color.urgent
-          warning: root.alertCount > 0
+          warning: root.hasCritical
         }
 
         PlainText {

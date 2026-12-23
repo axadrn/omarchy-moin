@@ -4,7 +4,7 @@ Omarchy shell bar widget showing your [moin](https://moin.run) servers and apps 
 
 ## Features
 
-- Bar indicator with running app count or urgent alert count (`!N`).
+- Clean bar icon when healthy; urgent color and badge dot when a server is unreachable, an app crashes, or a refresh fails.
 - Popup card listing each server, app status (`●` running, `✗` crashed, `○` stopped), deploy version, and warnings (outdated daemon, public SSH, no cloud).
 - Click an app to follow logs (`moin app logs --follow --app <app> --server <server>`) in a terminal.
 - Open validated `https://` app URLs with `xdg-open`.

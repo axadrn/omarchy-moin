@@ -159,4 +159,12 @@ assert.deepEqual(JSON.parse(JSON.stringify(transitions)), [
   { kind: "server-unreachable", server: "db-1", app: "" }
 ])
 
+assert.equal(Model.isCritical(0, ""), false)
+assert.equal(Model.isCritical(0, "   "), false)
+assert.equal(Model.isCritical(0, "<img src=\"https://example.invalid\">"), true)
+assert.equal(Model.isCritical(1, ""), true)
+assert.equal(Model.isCritical(0, "Timed out waiting for moin"), true)
+assert.equal(Model.isCritical(sample.summary.alertCount, ""), true)
+assert.equal(Model.isCritical(empty.summary.alertCount, ""), false)
+
 console.log("test_model.mjs: all assertions passed")

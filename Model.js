@@ -156,6 +156,10 @@ function buildSummary(servers) {
   }
 }
 
+function isCritical(alertCount, errorText) {
+  return safeInt(alertCount, 0) > 0 || plainText(errorText) !== ""
+}
+
 function utf8ByteLength(text) {
   var bytes = 0
   for (var i = 0; i < text.length; i++) {
