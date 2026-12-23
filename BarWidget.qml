@@ -323,6 +323,17 @@ BarWidget {
               ? strings.tn("popup.servers", root.servers.length).arg(Commons.I18n.formatNumber(root.servers.length))
               : "")
         }
+
+        Button {
+          Layout.alignment: Qt.AlignVCenter
+          iconText: root.glyphRefresh
+          iconSpinning: root.loading
+          tooltipText: Model.plainText(strings.t("popup.action.refresh"), 240)
+          horizontalPadding: Style.space(6)
+          verticalPadding: Style.space(4)
+          foreground: Commons.Color.popups.text
+          onClicked: root.refresh()
+        }
       }
 
       PanelSeparator {
@@ -580,13 +591,12 @@ BarWidget {
           Layout.preferredWidth: 1
           Layout.minimumWidth: 0
           horizontalPadding: Style.space(8)
-          text: strings.t("popup.action.refresh")
-          iconText: root.glyphRefresh
-          iconSpinning: root.loading
+          text: strings.t("popup.action.cloud")
+          iconText: root.glyphCloudOn
           fontSize: Style.font.bodySmall
           foreground: Commons.Color.popups.text
           bordered: true
-          onClicked: root.refresh()
+          onClicked: root.openUrl(Model.CLOUD_URL)
         }
       }
     }

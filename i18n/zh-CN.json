@@ -25,6 +25,7 @@
   "popup.app.openUrl": "打开 %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
+  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "刷新",
   "popup.action.autoRefresh": "自动刷新",
   "popup.action.autoRefreshDesc": "每 %1 秒",

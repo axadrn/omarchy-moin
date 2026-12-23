@@ -28,6 +28,7 @@
   "popup.app.openUrl": "Open %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
+  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "Refresh",
   "popup.action.autoRefresh": "Auto-refresh",
   "popup.action.autoRefreshDesc": "Every %1 seconds",

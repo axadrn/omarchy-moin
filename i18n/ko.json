@@ -25,6 +25,7 @@
   "popup.app.openUrl": "%1 열기",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
+  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "새로 고침",
   "popup.action.autoRefresh": "자동 새로 고침",
   "popup.action.autoRefreshDesc": "%1초마다",

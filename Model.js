@@ -11,7 +11,7 @@ var NAME_RE = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/
 var URL_RE = /^https?:\/\/[^\s"'<>\\]+$/
 var CONTROL_RE = /[\x00-\x1f\x7f]/g
 var TAG_BRACKET_RE = /[<>]/g
-var CLOUD_URL = "https://moin.run"
+var CLOUD_URL = "https://moin.run/cloud"
 
 function plainText(value, maxLen) {
   var limit = (typeof maxLen === "number" && maxLen > 0) ? maxLen : MAX_STRING_LEN
