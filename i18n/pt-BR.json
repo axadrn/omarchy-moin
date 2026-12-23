@@ -1,0 +1,45 @@
+{
+  "widget.tooltip.loading": "moin — verificando servidores…",
+  "widget.tooltip.empty": "moin — nenhum servidor configurado",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 app em execução",
+    "many": "moin — %1 apps em execução",
+    "other": "moin — %1 apps em execução"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 alerta",
+    "many": "moin — %1 alertas",
+    "other": "moin — %1 alertas"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Atualizando…",
+  "popup.servers": {
+    "one": "%1 servidor",
+    "many": "%1 servidores",
+    "other": "%1 servidores"
+  },
+  "popup.empty.title": "Nenhum servidor configurado",
+  "popup.empty.hint": "Execute moin server add <user@host> no terminal.",
+  "popup.server.noApps": "Nenhum app implantado",
+  "popup.server.unreachable": "Inacessível",
+  "popup.server.outdated": "Atualização %1",
+  "popup.server.publicSsh": "SSH público",
+  "popup.app.running": "Em execução",
+  "popup.app.crashed": "Com falha",
+  "popup.app.stopped": "Parado",
+  "popup.app.openUrl": "Abrir %1",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Atualizar",
+  "popup.action.autoRefresh": "Atualização automática",
+  "popup.action.autoRefreshDesc": "A cada %1 segundos",
+  "error.timeout": "Tempo esgotado aguardando o moin",
+  "error.failed": "Não foi possível executar o moin (%1)",
+  "error.parse": "Resposta inválida do moin",
+  "error.tooLarge": "A resposta do moin excedeu o limite",
+  "notify.appCrashed.title": "moin: %1 falhou",
+  "notify.appCrashed.body": "O app %1 em %2 não está mais em execução.",
+  "notify.serverUnreachable.title": "moin: %1 inacessível",
+  "notify.serverUnreachable.body": "Não foi possível alcançar o servidor %1."
+}

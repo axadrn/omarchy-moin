@@ -1,0 +1,39 @@
+{
+  "widget.tooltip.loading": "moin — サーバーを確認中…",
+  "widget.tooltip.empty": "moin — サーバー未設定",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "other": "moin — 稼働中のアプリ %1 件"
+  },
+  "widget.tooltip.alert": {
+    "other": "moin — アラート %1 件"
+  },
+  "popup.title": "moin",
+  "popup.loading": "更新中…",
+  "popup.servers": {
+    "other": "%1 サーバー"
+  },
+  "popup.empty.title": "サーバーが設定されていません",
+  "popup.empty.hint": "ターミナルで moin server add <user@host> を実行してください。",
+  "popup.server.noApps": "デプロイ済みアプリなし",
+  "popup.server.unreachable": "到達不可",
+  "popup.server.outdated": "更新あり %1",
+  "popup.server.publicSsh": "公開 SSH",
+  "popup.app.running": "稼働中",
+  "popup.app.crashed": "クラッシュ",
+  "popup.app.stopped": "停止中",
+  "popup.app.openUrl": "%1 を開く",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "更新",
+  "popup.action.autoRefresh": "自動更新",
+  "popup.action.autoRefreshDesc": "%1 秒ごと",
+  "error.timeout": "moin の応答がタイムアウトしました",
+  "error.failed": "moin を実行できませんでした (%1)",
+  "error.parse": "moin からの応答が無効です",
+  "error.tooLarge": "moin からの応答が上限を超えました",
+  "notify.appCrashed.title": "moin: %1 がクラッシュしました",
+  "notify.appCrashed.body": "%2 上のアプリ %1 が停止しています。",
+  "notify.serverUnreachable.title": "moin: %1 に到達できません",
+  "notify.serverUnreachable.body": "サーバー %1 に接続できませんでした。"
+}

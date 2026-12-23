@@ -1,0 +1,48 @@
+{
+  "widget.tooltip.loading": "moin — sprawdzanie serwerów…",
+  "widget.tooltip.empty": "moin — brak skonfigurowanych serwerów",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 działająca aplikacja",
+    "few": "moin — %1 działające aplikacje",
+    "many": "moin — %1 działających aplikacji",
+    "other": "moin — %1 działającej aplikacji"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 alert",
+    "few": "moin — %1 alerty",
+    "many": "moin — %1 alertów",
+    "other": "moin — %1 alertu"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Odświeżanie…",
+  "popup.servers": {
+    "one": "%1 serwer",
+    "few": "%1 serwery",
+    "many": "%1 serwerów",
+    "other": "%1 serwera"
+  },
+  "popup.empty.title": "Brak skonfigurowanych serwerów",
+  "popup.empty.hint": "Uruchom moin server add <user@host> w terminalu.",
+  "popup.server.noApps": "Brak wdrożonych aplikacji",
+  "popup.server.unreachable": "Nieosiągalny",
+  "popup.server.outdated": "Aktualizacja %1",
+  "popup.server.publicSsh": "Publiczne SSH",
+  "popup.app.running": "Działa",
+  "popup.app.crashed": "Awaria",
+  "popup.app.stopped": "Zatrzymana",
+  "popup.app.openUrl": "Otwórz %1",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Odśwież",
+  "popup.action.autoRefresh": "Auto-odświeżanie",
+  "popup.action.autoRefreshDesc": "Co %1 s",
+  "error.timeout": "Przekroczono limit czasu oczekiwania na moin",
+  "error.failed": "Nie udało się uruchomić moin (%1)",
+  "error.parse": "Nieprawidłowa odpowiedź z moin",
+  "error.tooLarge": "Odpowiedź z moin przekroczyła limit",
+  "notify.appCrashed.title": "moin: awaria %1",
+  "notify.appCrashed.body": "Aplikacja %1 na serwerze %2 już nie działa.",
+  "notify.serverUnreachable.title": "moin: %1 nieosiągalny",
+  "notify.serverUnreachable.body": "Nie udało się połączyć z serwerem %1."
+}

@@ -1,0 +1,45 @@
+{
+  "widget.tooltip.loading": "moin — vérification des serveurs…",
+  "widget.tooltip.empty": "moin — aucun serveur configuré",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 app active",
+    "many": "moin — %1 apps actives",
+    "other": "moin — %1 apps actives"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 alerte",
+    "many": "moin — %1 alertes",
+    "other": "moin — %1 alertes"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Actualisation…",
+  "popup.servers": {
+    "one": "%1 serveur",
+    "many": "%1 serveurs",
+    "other": "%1 serveurs"
+  },
+  "popup.empty.title": "Aucun serveur configuré",
+  "popup.empty.hint": "Exécutez moin server add <user@host> dans un terminal.",
+  "popup.server.noApps": "Aucune app déployée",
+  "popup.server.unreachable": "Injoignable",
+  "popup.server.outdated": "Mise à jour %1",
+  "popup.server.publicSsh": "SSH public",
+  "popup.app.running": "Active",
+  "popup.app.crashed": "Plantée",
+  "popup.app.stopped": "Arrêtée",
+  "popup.app.openUrl": "Ouvrir %1",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Actualiser",
+  "popup.action.autoRefresh": "Actualisation auto",
+  "popup.action.autoRefreshDesc": "Toutes les %1 secondes",
+  "error.timeout": "Délai d’attente dépassé pour moin",
+  "error.failed": "Impossible d’exécuter moin (%1)",
+  "error.parse": "Réponse invalide de moin",
+  "error.tooLarge": "La réponse de moin dépasse la limite",
+  "notify.appCrashed.title": "moin : %1 a planté",
+  "notify.appCrashed.body": "L’app %1 sur %2 ne fonctionne plus.",
+  "notify.serverUnreachable.title": "moin : %1 injoignable",
+  "notify.serverUnreachable.body": "Impossible de joindre le serveur %1."
+}

@@ -1,0 +1,42 @@
+{
+  "widget.tooltip.loading": "moin — Server werden geprüft…",
+  "widget.tooltip.empty": "moin — keine Server konfiguriert",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 laufende App",
+    "other": "moin — %1 laufende Apps"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 Warnung",
+    "other": "moin — %1 Warnungen"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Aktualisiere…",
+  "popup.servers": {
+    "one": "%1 Server",
+    "other": "%1 Server"
+  },
+  "popup.empty.title": "Keine Server konfiguriert",
+  "popup.empty.hint": "Führe moin server add <user@host> im Terminal aus.",
+  "popup.server.noApps": "Keine Apps bereitgestellt",
+  "popup.server.unreachable": "Nicht erreichbar",
+  "popup.server.outdated": "Update %1",
+  "popup.server.publicSsh": "Offenes SSH",
+  "popup.app.running": "Läuft",
+  "popup.app.crashed": "Abgestürzt",
+  "popup.app.stopped": "Gestoppt",
+  "popup.app.openUrl": "%1 öffnen",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Neu laden",
+  "popup.action.autoRefresh": "Auto-Aktualisierung",
+  "popup.action.autoRefreshDesc": "Alle %1 Sekunden",
+  "error.timeout": "Zeitüberschreitung bei moin",
+  "error.failed": "moin konnte nicht ausgeführt werden (%1)",
+  "error.parse": "Ungültige Antwort von moin",
+  "error.tooLarge": "Antwort von moin überschreitet das Limit",
+  "notify.appCrashed.title": "moin: %1 abgestürzt",
+  "notify.appCrashed.body": "App %1 auf %2 läuft nicht mehr.",
+  "notify.serverUnreachable.title": "moin: %1 nicht erreichbar",
+  "notify.serverUnreachable.body": "Server %1 konnte nicht erreicht werden."
+}

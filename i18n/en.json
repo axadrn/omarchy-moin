@@ -1,0 +1,42 @@
+{
+  "widget.tooltip.loading": "moin — checking servers…",
+  "widget.tooltip.empty": "moin — no servers configured",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 running app",
+    "other": "moin — %1 running apps"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 alert",
+    "other": "moin — %1 alerts"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Refreshing…",
+  "popup.servers": {
+    "one": "%1 server",
+    "other": "%1 servers"
+  },
+  "popup.empty.title": "No servers configured",
+  "popup.empty.hint": "Run moin server add <user@host> in a terminal.",
+  "popup.server.noApps": "No apps deployed",
+  "popup.server.unreachable": "Unreachable",
+  "popup.server.outdated": "Update %1",
+  "popup.server.publicSsh": "Public SSH",
+  "popup.app.running": "Running",
+  "popup.app.crashed": "Crashed",
+  "popup.app.stopped": "Stopped",
+  "popup.app.openUrl": "Open %1",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Refresh",
+  "popup.action.autoRefresh": "Auto-refresh",
+  "popup.action.autoRefreshDesc": "Every %1 seconds",
+  "error.timeout": "Timed out waiting for moin",
+  "error.failed": "Could not run moin (%1)",
+  "error.parse": "Invalid response from moin",
+  "error.tooLarge": "Response from moin exceeded limit",
+  "notify.appCrashed.title": "moin: %1 crashed",
+  "notify.appCrashed.body": "App %1 on %2 is no longer running.",
+  "notify.serverUnreachable.title": "moin: %1 unreachable",
+  "notify.serverUnreachable.body": "Could not reach server %1."
+}

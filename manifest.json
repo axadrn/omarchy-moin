@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "axadrn.moin",
+  "name": "moin",
+  "version": "1.0.0",
+  "author": "axadrn",
+  "description": "Servers and apps from moin CLI",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "moin",
+    "description": "Shows moin servers and apps in the bar",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

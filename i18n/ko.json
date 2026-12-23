@@ -1,0 +1,39 @@
+{
+  "widget.tooltip.loading": "moin — 서버 확인 중…",
+  "widget.tooltip.empty": "moin — 구성된 서버 없음",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "other": "moin — 실행 중인 앱 %1개"
+  },
+  "widget.tooltip.alert": {
+    "other": "moin — 경고 %1건"
+  },
+  "popup.title": "moin",
+  "popup.loading": "새로 고치는 중…",
+  "popup.servers": {
+    "other": "서버 %1대"
+  },
+  "popup.empty.title": "구성된 서버 없음",
+  "popup.empty.hint": "터미널에서 moin server add <user@host> 명령을 실행하세요.",
+  "popup.server.noApps": "배포된 앱 없음",
+  "popup.server.unreachable": "연결 불가",
+  "popup.server.outdated": "업데이트 %1",
+  "popup.server.publicSsh": "공개 SSH",
+  "popup.app.running": "실행 중",
+  "popup.app.crashed": "충돌함",
+  "popup.app.stopped": "중지됨",
+  "popup.app.openUrl": "%1 열기",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "새로 고침",
+  "popup.action.autoRefresh": "자동 새로 고침",
+  "popup.action.autoRefreshDesc": "%1초마다",
+  "error.timeout": "moin 응답 시간 초과",
+  "error.failed": "moin을 실행할 수 없음 (%1)",
+  "error.parse": "moin 응답이 올바르지 않음",
+  "error.tooLarge": "moin 응답이 제한 크기를 초과함",
+  "notify.appCrashed.title": "moin: %1 충돌함",
+  "notify.appCrashed.body": "%2의 %1 앱이 더 이상 실행 중이 아닙니다.",
+  "notify.serverUnreachable.title": "moin: %1 연결 불가",
+  "notify.serverUnreachable.body": "%1 서버에 연결할 수 없습니다."
+}

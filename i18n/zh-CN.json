@@ -1,0 +1,39 @@
+{
+  "widget.tooltip.loading": "moin — 正在检查服务器…",
+  "widget.tooltip.empty": "moin — 未配置服务器",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "other": "moin — %1 个运行中的应用"
+  },
+  "widget.tooltip.alert": {
+    "other": "moin — %1 条警报"
+  },
+  "popup.title": "moin",
+  "popup.loading": "正在刷新…",
+  "popup.servers": {
+    "other": "%1 台服务器"
+  },
+  "popup.empty.title": "未配置服务器",
+  "popup.empty.hint": "请在终端运行 moin server add <user@host>。",
+  "popup.server.noApps": "未部署应用",
+  "popup.server.unreachable": "无法访问",
+  "popup.server.outdated": "可用更新 %1",
+  "popup.server.publicSsh": "公网 SSH",
+  "popup.app.running": "运行中",
+  "popup.app.crashed": "已崩溃",
+  "popup.app.stopped": "已停止",
+  "popup.app.openUrl": "打开 %1",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "刷新",
+  "popup.action.autoRefresh": "自动刷新",
+  "popup.action.autoRefreshDesc": "每 %1 秒",
+  "error.timeout": "等待 moin 响应超时",
+  "error.failed": "无法运行 moin (%1)",
+  "error.parse": "moin 返回了无效响应",
+  "error.tooLarge": "moin 响应超过大小限制",
+  "notify.appCrashed.title": "moin: %1 已崩溃",
+  "notify.appCrashed.body": "%2 上的应用 %1 已停止运行。",
+  "notify.serverUnreachable.title": "moin: %1 无法访问",
+  "notify.serverUnreachable.body": "无法连接到服务器 %1。"
+}

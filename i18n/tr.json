@@ -1,0 +1,42 @@
+{
+  "widget.tooltip.loading": "moin — sunucular kontrol ediliyor…",
+  "widget.tooltip.empty": "moin — yapılandırılmış sunucu yok",
+  "widget.tooltip.error": "moin — %1",
+  "widget.tooltip.summary": {
+    "one": "moin — %1 çalışan uygulama",
+    "other": "moin — %1 çalışan uygulama"
+  },
+  "widget.tooltip.alert": {
+    "one": "moin — %1 uyarı",
+    "other": "moin — %1 uyarı"
+  },
+  "popup.title": "moin",
+  "popup.loading": "Yenileniyor…",
+  "popup.servers": {
+    "one": "%1 sunucu",
+    "other": "%1 sunucu"
+  },
+  "popup.empty.title": "Yapılandırılmış sunucu yok",
+  "popup.empty.hint": "Bir terminalde moin server add <user@host> çalıştırın.",
+  "popup.server.noApps": "Dağıtılmış uygulama yok",
+  "popup.server.unreachable": "Erişilemiyor",
+  "popup.server.outdated": "Güncelleme %1",
+  "popup.server.publicSsh": "Açık SSH",
+  "popup.app.running": "Çalışıyor",
+  "popup.app.crashed": "Çöktü",
+  "popup.app.stopped": "Durduruldu",
+  "popup.app.openUrl": "%1 aç",
+  "popup.action.web": "Web UI",
+  "popup.action.tui": "TUI",
+  "popup.action.refresh": "Yenile",
+  "popup.action.autoRefresh": "Otomatik yenile",
+  "popup.action.autoRefreshDesc": "Her %1 saniyede bir",
+  "error.timeout": "moin beklenirken zaman aşımı",
+  "error.failed": "moin çalıştırılamadı (%1)",
+  "error.parse": "moin geçersiz yanıt döndürdü",
+  "error.tooLarge": "moin yanıtı sınırı aştı",
+  "notify.appCrashed.title": "moin: %1 çöktü",
+  "notify.appCrashed.body": "%2 üzerindeki %1 uygulaması artık çalışmıyor.",
+  "notify.serverUnreachable.title": "moin: %1 erişilemiyor",
+  "notify.serverUnreachable.body": "%1 sunucusuna ulaşılamadı."
+}
