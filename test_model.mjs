@@ -167,4 +167,18 @@ assert.equal(Model.isCritical(0, "Timed out waiting for moin"), true)
 assert.equal(Model.isCritical(sample.summary.alertCount, ""), true)
 assert.equal(Model.isCritical(empty.summary.alertCount, ""), false)
 
+assert.equal(Model.appAction("web-1", "shop", "https://shop.example.com"), "url")
+assert.equal(Model.appAction("web-1", "worker", ""), "logs")
+assert.equal(Model.appAction("web-1", "worker", "javascript:alert(1)"), "logs")
+assert.equal(Model.appAction("bad server", "worker", "https://shop.example.com"), "url")
+assert.equal(Model.appAction("bad server", "worker", ""), "none")
+assert.equal(Model.appAction("web-1", "bad$(id)", ""), "none")
+
+const i18nDir = path.join(dir, "i18n")
+const enKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(i18nDir, "en.json"), "utf8"))).sort()
+for (const file of fs.readdirSync(i18nDir).filter((f) => f.endsWith(".json"))) {
+  const catalog = JSON.parse(fs.readFileSync(path.join(i18nDir, file), "utf8"))
+  assert.deepEqual(Object.keys(catalog).sort(), enKeys, `${file} keys should match en.json`)
+}
+
 console.log("test_model.mjs: all assertions passed")

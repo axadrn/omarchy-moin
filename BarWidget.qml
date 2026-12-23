@@ -35,7 +35,6 @@ BarWidget {
   readonly property string glyphRefresh: "󰑐"
   readonly property string glyphConsole: "󰆍"
   readonly property string glyphWeb: "󰖟"
-  readonly property string glyphOpen: "󰏌"
   readonly property string glyphCloudOn: "󰅠"
   readonly property string glyphCloudOff: "󰅤"
   readonly property string glyphAlert: "󰀦"
@@ -142,6 +141,12 @@ BarWidget {
     if (!Model.validUrl(url)) return
     root.close()
     Quickshell.execDetached(["xdg-open", url])
+  }
+
+  function openApp(serverName, appName, primaryUrl) {
+    var action = Model.appAction(serverName, appName, primaryUrl)
+    if (action === "url") root.openUrl(primaryUrl)
+    else if (action === "logs") root.openAppLogs(serverName, appName)
   }
 
   function openWeb() {
@@ -500,31 +505,52 @@ BarWidget {
                     }
 
                     Button {
-                      id: openUrlButton
+                      id: logsButton
                       Layout.alignment: Qt.AlignVCenter
-                      visible: appRow.modelData.primaryUrl !== ""
-                      iconText: root.glyphOpen
-                      fontSize: Style.font.bodySmall
-                      horizontalPadding: Style.space(4)
-                      verticalPadding: Style.space(2)
-                      foreground: Commons.Color.popups.text
+                      visible: serverBlock.modelData.nameValid && appRow.modelData.nameValid
+                      iconText: root.glyphConsole
+                      iconSize: Style.font.bodySmall
+                      horizontalPadding: Style.space(5)
+                      verticalPadding: Style.space(3)
+                      foreground: appRow.modelData.appState === "crashed"
+                        ? Commons.Color.urgent
+                        : Commons.Color.muted
+                      accent: appRow.modelData.appState === "crashed"
+                        ? Commons.Color.urgent
+                        : Commons.Color.accent
                       tooltipText: Model.plainText(
-                        strings.t("popup.app.openUrl").arg(appRow.modelData.primaryUrl),
+                        strings.t("popup.app.openLogs").arg(appRow.modelData.name),
                         240
                       )
-                      onClicked: root.openUrl(appRow.modelData.primaryUrl)
+                      onClicked: root.openAppLogs(serverBlock.modelData.server, appRow.modelData.name)
                     }
                   }
 
                   MouseArea {
                     id: appMouse
+                    readonly property string rowAction: Model.appAction(
+                      serverBlock.modelData.server,
+                      appRow.modelData.name,
+                      appRow.modelData.primaryUrl
+                    )
                     anchors.fill: parent
-                    anchors.rightMargin: openUrlButton.visible ? openUrlButton.width + Style.space(8) : 0
+                    anchors.rightMargin: logsButton.visible ? logsButton.width + Style.space(8) : 0
                     hoverEnabled: true
-                    cursorShape: serverBlock.modelData.nameValid && appRow.modelData.nameValid
+                    cursorShape: rowAction !== "none"
                       ? Qt.PointingHandCursor
                       : Qt.ArrowCursor
-                    onClicked: root.openAppLogs(serverBlock.modelData.server, appRow.modelData.name)
+                    onClicked: root.openApp(
+                      serverBlock.modelData.server,
+                      appRow.modelData.name,
+                      appRow.modelData.primaryUrl
+                    )
+
+                    PanelToolTip {
+                      visible: appMouse.containsMouse && appMouse.rowAction !== "none"
+                      text: appMouse.rowAction === "url"
+                        ? Model.plainText(strings.t("popup.app.openUrl").arg(appRow.modelData.primaryUrl), 240)
+                        : Model.plainText(strings.t("popup.app.openLogs").arg(appRow.modelData.name), 240)
+                    }
                   }
                 }
               }

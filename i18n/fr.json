@@ -29,6 +29,7 @@
   "popup.app.crashed": "Plantée",
   "popup.app.stopped": "Arrêtée",
   "popup.app.openUrl": "Ouvrir %1",
+  "popup.app.openLogs": "Journaux en direct de %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",

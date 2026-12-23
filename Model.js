@@ -40,6 +40,12 @@ function validUrl(value) {
   return URL_RE.test(value)
 }
 
+function appAction(serverName, appName, primaryUrl) {
+  if (validUrl(primaryUrl)) return "url"
+  if (validName(serverName) && validName(appName)) return "logs"
+  return "none"
+}
+
 function safeInt(value, fallback) {
   var n = Number(value)
   if (!isFinite(n) || n < 0) return fallback

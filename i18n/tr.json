@@ -26,6 +26,7 @@
   "popup.app.crashed": "Çöktü",
   "popup.app.stopped": "Durduruldu",
   "popup.app.openUrl": "%1 aç",
+  "popup.app.openLogs": "%1 canlı günlükleri",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",

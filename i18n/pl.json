@@ -32,6 +32,7 @@
   "popup.app.crashed": "Awaria",
   "popup.app.stopped": "Zatrzymana",
   "popup.app.openUrl": "Otwórz %1",
+  "popup.app.openLogs": "Logi na żywo: %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",

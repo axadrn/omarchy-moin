@@ -23,6 +23,7 @@
   "popup.app.crashed": "クラッシュ",
   "popup.app.stopped": "停止中",
   "popup.app.openUrl": "%1 を開く",
+  "popup.app.openLogs": "%1 のライブログ",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",

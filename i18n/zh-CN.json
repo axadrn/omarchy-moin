@@ -23,6 +23,7 @@
   "popup.app.crashed": "已崩溃",
   "popup.app.stopped": "已停止",
   "popup.app.openUrl": "打开 %1",
+  "popup.app.openLogs": "%1 实时日志",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",

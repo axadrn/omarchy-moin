@@ -23,6 +23,7 @@
   "popup.app.crashed": "충돌함",
   "popup.app.stopped": "중지됨",
   "popup.app.openUrl": "%1 열기",
+  "popup.app.openLogs": "%1 실시간 로그",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
   "popup.action.cloud": "Cloud",
