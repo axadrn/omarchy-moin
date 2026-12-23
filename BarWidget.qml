@@ -552,6 +552,8 @@ BarWidget {
         Button {
           Layout.fillWidth: true
           Layout.preferredWidth: 1
+          Layout.minimumWidth: 0
+          horizontalPadding: Style.space(8)
           text: strings.t("popup.action.web")
           iconText: root.glyphWeb
           fontSize: Style.font.bodySmall
@@ -563,6 +565,8 @@ BarWidget {
         Button {
           Layout.fillWidth: true
           Layout.preferredWidth: 1
+          Layout.minimumWidth: 0
+          horizontalPadding: Style.space(8)
           text: strings.t("popup.action.tui")
           iconText: root.glyphConsole
           fontSize: Style.font.bodySmall
@@ -574,6 +578,8 @@ BarWidget {
         Button {
           Layout.fillWidth: true
           Layout.preferredWidth: 1
+          Layout.minimumWidth: 0
+          horizontalPadding: Style.space(8)
           text: strings.t("popup.action.refresh")
           iconText: root.glyphRefresh
           iconSpinning: root.loading
