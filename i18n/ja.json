@@ -26,7 +26,6 @@
   "popup.app.openLogs": "%1 のライブログ",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
-  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "更新",
   "popup.action.autoRefresh": "自動更新",
   "popup.action.autoRefreshDesc": "%1 秒ごと",

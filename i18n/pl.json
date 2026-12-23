@@ -35,7 +35,6 @@
   "popup.app.openLogs": "Logi na żywo: %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
-  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "Odśwież",
   "popup.action.autoRefresh": "Auto-odświeżanie",
   "popup.action.autoRefreshDesc": "Co %1 s",

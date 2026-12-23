@@ -582,19 +582,6 @@ BarWidget {
           Layout.preferredWidth: 1
           Layout.minimumWidth: 0
           horizontalPadding: Style.space(8)
-          text: strings.t("popup.action.web")
-          iconText: root.glyphWeb
-          fontSize: Style.font.bodySmall
-          foreground: Commons.Color.popups.text
-          bordered: true
-          onClicked: root.openWeb()
-        }
-
-        Button {
-          Layout.fillWidth: true
-          Layout.preferredWidth: 1
-          Layout.minimumWidth: 0
-          horizontalPadding: Style.space(8)
           text: strings.t("popup.action.tui")
           iconText: root.glyphConsole
           fontSize: Style.font.bodySmall
@@ -608,12 +595,12 @@ BarWidget {
           Layout.preferredWidth: 1
           Layout.minimumWidth: 0
           horizontalPadding: Style.space(8)
-          text: strings.t("popup.action.cloud")
-          iconText: root.glyphCloudOn
+          text: strings.t("popup.action.web")
+          iconText: root.glyphWeb
           fontSize: Style.font.bodySmall
           foreground: Commons.Color.popups.text
           bordered: true
-          onClicked: root.openUrl(Model.CLOUD_URL)
+          onClicked: root.openWeb()
         }
       }
     }

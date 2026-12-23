@@ -29,7 +29,6 @@
   "popup.app.openLogs": "Live-Logs für %1",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
-  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "Neu laden",
   "popup.action.autoRefresh": "Auto-Aktualisierung",
   "popup.action.autoRefreshDesc": "Alle %1 Sekunden",

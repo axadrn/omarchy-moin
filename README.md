@@ -8,7 +8,7 @@ Omarchy shell bar widget showing your [moin](https://moin.run) servers and apps 
 - Popup card listing each server, app status (`●` running, `✗` crashed, `○` stopped), deploy version, and warnings (outdated daemon, public SSH, no cloud).
 - Click an app row to open its validated `https://` URL in the browser (falls back to live logs if it has no URL).
 - Click the terminal icon on the right of an app row to follow logs (`moin app logs --follow --app <app> --server <server>`); highlighted in urgent color when crashed.
-- Footer actions: **Web UI** (`moin web`, PR #412), **TUI** (`moin`), **Refresh**, and toggleable **Auto-refresh** (off by default).
+- Footer actions: **TUI** (`moin`) and **Web UI** (`moin web`, PR #412), plus header **Refresh** and toggleable **Auto-refresh** (off by default).
 - Notifications on `running` → `crashed` app transitions and newly unreachable servers.
 
 ## Install

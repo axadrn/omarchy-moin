@@ -29,7 +29,6 @@
   "popup.app.openLogs": "%1 canlı günlükleri",
   "popup.action.web": "Web UI",
   "popup.action.tui": "TUI",
-  "popup.action.cloud": "Cloud",
   "popup.action.refresh": "Yenile",
   "popup.action.autoRefresh": "Otomatik yenile",
   "popup.action.autoRefreshDesc": "Her %1 saniyede bir",
