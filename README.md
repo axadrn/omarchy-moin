@@ -2,6 +2,8 @@
 
 Omarchy shell bar widget showing your [moin](https://moin.run) servers and apps via `moin --json`.
 
+![moin Omarchy bar widget](preview.png)
+
 ## Features
 
 - Clean bar icon when healthy; urgent color and badge dot when a server is unreachable, an app crashes, or a refresh fails.
