@@ -8,7 +8,7 @@ Omarchy shell bar widget showing your [moin](https://moin.run) servers and apps 
 - Popup card listing each server, app status (`●` running, `✗` crashed, `○` stopped), deploy version, and warnings (outdated daemon, public SSH, no cloud).
 - Click an app row to open its validated `https://` URL in the browser (falls back to live logs if it has no URL).
 - Click the terminal icon on the right of an app row to follow logs (`moin app logs --follow --app <app> --server <server>`); highlighted in urgent color when crashed.
-- Footer actions: **TUI** (`moin`) and **Web UI** (`moin web`, PR #412), plus header **Refresh** and toggleable **Auto-refresh** (off by default).
+- Footer actions: **TUI** (`moin`) and **Web UI** (`moin web`), plus header **Refresh** and toggleable **Auto-refresh** (off by default).
 - Notifications on `running` → `crashed` app transitions and newly unreachable servers.
 
 ## Install
@@ -16,7 +16,7 @@ Omarchy shell bar widget showing your [moin](https://moin.run) servers and apps 
 From a public Git repository:
 
 ```bash
-omarchy plugin add <git-url> --enable
+omarchy plugin add https://github.com/axadrn/omarchy-moin --enable
 ```
 
 Update later:
@@ -38,12 +38,12 @@ omarchy plugin remove axadrn.moin
 - **Click an app row** to open its validated `https://` URL in your browser (or follow its live logs if it has no URL).
 - **Click the terminal icon** on the right of an app row to stream its logs (`moin app logs --follow --app <app> --server <server>`) in a terminal. Crashed apps tint the icon urgent.
 - **Auto-refresh** is off by default and can be toggled inside the popup card. Set `refreshIntervalSec` (clamped `15`–`3600`, default `60`) in your widget settings if you want another interval.
-- **Web UI** launches `moin web` (introduced in `moin` PR #412) in a terminal.
+- **Web UI** launches `moin web` in a terminal.
 - Requires the [`moin`](https://moin.run) CLI on `PATH` and `omarchy-launch-tui`.
 
 ## Add a language
 
-Adding a new locale takes one JSON file — no QML changes required:
+Adding a new locale takes one JSON file, with no QML changes required:
 
 1. Copy `i18n/en.json` to `i18n/<locale>.json` (using an Omarchy locale code from `$OMARCHY_PATH/default/i18n/locales.json`).
 2. Translate the values while keeping every key and `%1` / `%2` placeholder intact.
