@@ -223,11 +223,11 @@ function findTransitions(prevServers, nextServers) {
   var events = []
   if (!Array.isArray(prevServers) || !Array.isArray(nextServers)) return events
 
-  var prevMap = {}
+  var prevMap = Object.create(null)
   for (var i = 0; i < prevServers.length; i++) {
     var prevSrv = prevServers[i]
     if (!prevSrv || !prevSrv.server) continue
-    var appMap = {}
+    var appMap = Object.create(null)
     var prevApps = Array.isArray(prevSrv.apps) ? prevSrv.apps : []
     for (var j = 0; j < prevApps.length; j++) {
       var prevApp = prevApps[j]

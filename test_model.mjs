@@ -159,6 +159,12 @@ assert.deepEqual(JSON.parse(JSON.stringify(transitions)), [
   { kind: "server-unreachable", server: "db-1", app: "" }
 ])
 
+const protoTransitions = Model.findTransitions(
+  [{ server: "web-1", unreachable: false, apps: [] }],
+  [{ server: "constructor", unreachable: true, apps: [{ name: "toString", appState: "crashed" }] }]
+)
+assert.deepEqual(JSON.parse(JSON.stringify(protoTransitions)), [])
+
 assert.equal(Model.isCritical(0, ""), false)
 assert.equal(Model.isCritical(0, "   "), false)
 assert.equal(Model.isCritical(0, "<img src=\"https://example.invalid\">"), true)

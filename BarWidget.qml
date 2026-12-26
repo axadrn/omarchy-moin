@@ -15,16 +15,16 @@ BarWidget {
 
   property var servers: []
   property int runningCount: 0
-  property int crashedCount: 0
-  property int stoppedCount: 0
-  property int warningCount: 0
   property int alertCount: 0
   property bool popupOpen: false
-  property bool loading: false
+  readonly property bool loading: queryProc.running
   property string errorText: ""
   property bool autoRefresh: false
   property bool hasLoaded: false
+  property string _stdoutText: ""
   property string _stderrText: ""
+  property string _abortReason: ""
+  property bool _queryStarted: false
 
   readonly property int refreshIntervalSec: {
     var value = Number(root.setting("refreshIntervalSec", 60))
@@ -71,11 +71,23 @@ BarWidget {
 
   function refresh() {
     if (queryProc.running) return
-    root.loading = true
+    root._stdoutText = ""
     root._stderrText = ""
+    root._abortReason = ""
+    root._queryStarted = false
     timeoutTimer.restart()
     queryProc.command = ["moin", "--json"]
     queryProc.running = true
+  }
+
+  function abortQuery(reason) {
+    if (root._abortReason !== "") return
+    root._abortReason = reason
+    root._stdoutText = ""
+    root._stderrText = ""
+    timeoutTimer.stop()
+    if (queryProc.running) queryProc.signal(9)
+    root.errorText = Model.plainText(strings.t(reason === "timeout" ? "error.timeout" : "error.tooLarge"))
   }
 
   function applyRawOutput(rawText) {
@@ -88,15 +100,13 @@ BarWidget {
     var summary = result.summary
     if (root.hasLoaded) {
       var events = Model.findTransitions(previous, summary.servers)
-      for (var i = 0; i < events.length; i++) {
+      var notifyLimit = Math.min(events.length, 5)
+      for (var i = 0; i < notifyLimit; i++) {
         root.notifyTransition(events[i])
       }
     }
     root.servers = summary.servers
     root.runningCount = summary.runningCount
-    root.crashedCount = summary.crashedCount
-    root.stoppedCount = summary.stoppedCount
-    root.warningCount = summary.warningCount
     root.alertCount = summary.alertCount
     root.errorText = ""
     root.hasLoaded = true
@@ -193,36 +203,50 @@ BarWidget {
   Process {
     id: queryProc
     running: false
-    stdout: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: {
+    onStarted: root._queryStarted = true
+    onRunningChanged: {
+      if (!running && !root._queryStarted && root._abortReason === "") {
         timeoutTimer.stop()
-        root.loading = false
-        if (text && text.length > Model.MAX_INPUT_BYTES) {
-          root.errorText = Model.plainText(strings.t("error.tooLarge"))
-          return
-        }
-        if (root._stderrText !== "" && (!text || text.trim() === "")) {
-          root.errorText = Model.plainText(strings.t("error.failed").arg(root._stderrText))
-          return
-        }
-        root.applyRawOutput(text || "")
+        root._stdoutText = ""
+        root._stderrText = ""
+        root.errorText = Model.plainText(strings.t("error.failed").arg("not found"))
       }
     }
-    stderr: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: {
-        root._stderrText = Model.plainText(text || "")
+    stdout: SplitParser {
+      splitMarker: ""
+      onRead: function(chunk) {
+        if (root._abortReason !== "") return
+        if (root._stdoutText.length + chunk.length > Model.MAX_INPUT_BYTES) {
+          root.abortQuery("tooLarge")
+          return
+        }
+        root._stdoutText += chunk
+      }
+    }
+    stderr: SplitParser {
+      splitMarker: ""
+      onRead: function(chunk) {
+        if (root._stderrText.length >= 512) return
+        root._stderrText += chunk.slice(0, 512 - root._stderrText.length)
       }
     }
     onExited: function(exitCode) {
-      if (exitCode !== 0 && root.loading) {
-        timeoutTimer.stop()
-        root.loading = false
-        root.errorText = Model.plainText(
-          strings.t("error.failed").arg(root._stderrText || String(exitCode))
-        )
+      timeoutTimer.stop()
+      var out = root._stdoutText
+      var err = Model.plainText(root._stderrText)
+      var aborted = root._abortReason !== ""
+      root._stdoutText = ""
+      root._stderrText = ""
+      if (aborted) return
+      if (exitCode !== 0 && out.trim() === "") {
+        root.errorText = Model.plainText(strings.t("error.failed").arg(err || String(exitCode)))
+        return
       }
+      if (err !== "" && out.trim() === "") {
+        root.errorText = Model.plainText(strings.t("error.failed").arg(err))
+        return
+      }
+      root.applyRawOutput(out)
     }
   }
 
@@ -230,13 +254,7 @@ BarWidget {
     id: timeoutTimer
     interval: 15000
     repeat: false
-    onTriggered: {
-      if (queryProc.running) {
-        queryProc.running = false
-      }
-      root.loading = false
-      root.errorText = Model.plainText(strings.t("error.timeout"))
-    }
+    onTriggered: root.abortQuery("timeout")
   }
 
   Timer {
